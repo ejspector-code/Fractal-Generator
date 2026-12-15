@@ -4,7 +4,6 @@
  */
 import p5 from 'p5';
 import './styles.css';
-import { debugLog } from './audioDebug.js';
 import { renderClassic, renderParticles, renderVapor, resetParticles, initClickBurst, renderClickBursts } from './renderer.js';
 import { Animator } from './animator.js';
 import { DEJONG_PRESETS, CLIFFORD_PRESETS, LORENZ_PRESETS, AIZAWA_PRESETS, BUDDHABROT_PRESETS, BURNINGSHIP_PRESETS, CURLNOISE_PRESETS, MANDELBROT_PRESETS } from './presets.js';
@@ -39,6 +38,13 @@ import {
   getLayers, importShadertoyGLSL, removeCustomShader
 } from './shaderFX.js';
 
+// The on-screen audio debug overlay loads only when the address has ?audiodebug.
+const audioDebug = new URLSearchParams(window.location.search).has('audiodebug')
+  ? import('./audioDebug.js')
+  : null;
+const debugLog = (msg) => {
+  if (audioDebug) audioDebug.then((mod) => mod.debugLog(msg));
+};
 
 // ── Shared State ──────────────────────────────────────────────────────────────
 

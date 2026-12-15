@@ -626,9 +626,9 @@ export async function startMidi() {
 
         active = true;
 
-        // Play a direct test beep to verify audio output works
+        // Play a direct test beep to verify audio output works (debug mode only)
         dlog('startMidi: playing test beep...');
-        try {
+        if (window.__audioDebugLog) try {
             const testOsc = audioCtx.createOscillator();
             const testGain = audioCtx.createGain();
             testOsc.type = 'sine';
